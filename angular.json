@@ -31,16 +31,17 @@
           }
         },
         "serve": {
-          "builder": "@angular-devkit/build-angular:dev-server",
-          "configurations": {
-            "production": {
-              "buildTarget": "sma-app:build:production"
-            },
-            "development": {
-              "buildTarget": "sma-app:build"
-            }
-          }
-        }
+  "builder": "@angular-devkit/build-angular:dev-server",
+  "configurations": {
+    "production": {
+      "buildTarget": "sma-app:build:production"
+    },
+    "development": {
+      "buildTarget": "sma-app:build"
+    }
+  },
+  "defaultConfiguration": "development"
+}
       }
     }
   }
