@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 
-import { HeaderComponent, SidebarComponent } from 'shared-ui';
+import { HeaderComponent, SidebarComponent, SidebarMenuItem } from 'shared-ui';
 
 @Component({
   selector: 'app-root',
@@ -21,7 +21,12 @@ import { HeaderComponent, SidebarComponent } from 'shared-ui';
 
     <div class="main-layout">
 
-      <shared-sidebar></shared-sidebar>
+      <shared-sidebar
+        appName="SMA"
+        [menuItems]="sidebarItems"
+        activeItem="Dashboard"
+        (menuClick)="onMenuClick($event)">
+      </shared-sidebar>
 
       <main class="content">
 
@@ -141,6 +146,18 @@ import { HeaderComponent, SidebarComponent } from 'shared-ui';
 class AppComponent {
 
   workflows = ["Vendor", "Inventory", "Logistics", "Reports"];
+
+  sidebarItems: SidebarMenuItem[] = [
+    { label: 'Dashboard', icon: '🏠' },
+    { label: 'Vendors', icon: '🏢' },
+    { label: 'Inventory', icon: '📦' },
+    { label: 'Logistics', icon: '🚚' },
+    { label: 'Reports', icon: '📊' }
+  ];
+
+  onMenuClick(item: SidebarMenuItem): void {
+    console.log('SMA menu selected:', item.label);
+  }
 
   onLogout(): void {
     console.log('SMA logout clicked');
